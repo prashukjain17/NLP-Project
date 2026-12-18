@@ -53,10 +53,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 #xh .ret i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}#xh .ret i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
 #xh .ret b{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:var(--cu2);border-radius:50%}
 #xh.hot .ret{width:54px;height:54px;margin:-27px 0 0 -27px;transform:rotate(45deg)}
-#xh .py,#xh .px2{position:absolute;font:700 12px/1 var(--sans);font-variant-numeric:tabular-nums;background:var(--cu);color:#0c0c0c;padding:6px 8px;border-radius:4px;white-space:nowrap}
-#xh .py{right:0;top:0;transform:translateY(-50%)}
-#xh .px2{left:0;bottom:0;transform:translateX(-50%)}
-#xh.hot .py{background:#5fd39b}
 .pop{position:fixed;z-index:96;pointer-events:none;font:800 18px var(--sans);color:#5fd39b;transform:translate(-50%,-50%);animation:rise .9s ease-out forwards}
 @keyframes rise{to{transform:translate(-50%,-160%);opacity:0}}
 @media (pointer:fine){#xh{display:block}html.xh,html.xh *{cursor:none!important}}
@@ -335,7 +331,7 @@ footer .fine{color:#6f6a63;font-size:13px;margin-top:30px}
 <body>
 
 <div id="loader" aria-hidden="true"><img src="assets/fa-logo.png" alt=""><div class="pc" id="pc">0</div></div>
-<div id="xh" aria-hidden="true"><div class="lv"></div><div class="lh"></div><div class="ret"><i></i><i></i><i></i><i></i><b></b></div><span class="py"></span><span class="px2"></span></div>
+<div id="xh" aria-hidden="true"><div class="lv"></div><div class="lh"></div><div class="ret"><i></i><i></i><i></i><i></i><b></b></div></div>
 
 <nav id="nav">
   <div class="wrap">
@@ -714,19 +710,14 @@ addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize',
 
 /* cursor + magnetic + tilt */
 if (matchMedia('(pointer:fine)').matches && !RM){
-  // trading-terminal crosshair: price on the right edge, event clock on the bottom edge
-  const xh = $('#xh'), lv = $('.lv'), lh = $('.lh'), ret = $('.ret'), py = $('.py'), px2 = $('.px2');
+  // trading-terminal crosshair
+  const xh = $('#xh'), lv = $('.lv'), lh = $('.lh'), ret = $('.ret');
   document.documentElement.classList.add('xh');
   let mx = -100, my = -100, hot = false, raf = 0;
   const paint = () => {
     raf = 0;
     lv.style.transform = `translateX(${mx}px)`; lh.style.transform = `translateY(${my}px)`;
     ret.style.left = mx + 'px'; ret.style.top = my + 'px';
-    py.style.top = my + 'px'; px2.style.left = Math.min(innerWidth-50, Math.max(50, mx)) + 'px';
-    const price = 100000 * (1 + (0.5 - my / innerHeight) * 0.5) * (1 + scrollY / document.body.scrollHeight * 0.3);
-    py.textContent = hot ? 'BUY ▲' : '$' + Math.round(price).toLocaleString('en-US');
-    const mins = 8*60 + Math.round(mx / innerWidth * 750), h = Math.floor(mins/60), m = mins % 60;
-    px2.textContent = `DAY ${scrollY > document.body.scrollHeight/2 ? 2 : 1} · ${((h+11)%12)+1}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`;
   };
   const req = () => { if (!raf) raf = requestAnimationFrame(paint); };
   addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; xh.classList.add('on'); req(); });
