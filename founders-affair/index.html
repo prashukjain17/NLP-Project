@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Founders' Affair 2027</title>
+<meta name="claude:search" content="Event website for Founders' Affair, a two-day all-India corporate simulation fest on 1 and 2 February 2027 at SAII, Pune, run by the Entrepreneurship and Innovation Cell. Visitors read the schedule, the eight stages, the prize pool and fees, try a small boardroom crisis game with a live stock chart, and find contacts to register. Dark black, copper and deep green design with a live countdown, ticker and scroll animations, like a startup launch page.">
+<meta name="description" content="Founders' Affair: a 2-day all-India corporate simulation by EIC, SAII Pune. Build the company. Move the market. Win the investors. 1 & 2 February 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--bg2:#111110;--ink:#f1ece2;--mute:#a9a39a;--cu:#c27a4e;--cu2:#e0a074;--g:#0d4a35;--g2:#1d6b4f;--line:rgba(194,122,78,.45);--serif:"Cormorant Garamond",Georgia,serif;--sans:Poppins,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(34px,6vw,76px);font-weight:800;line-height:1.12}
+h3{font-size:20px;font-weight:700;color:var(--cu)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{position:relative;padding:clamp(80px,12vw,150px) 0}
+.hl{background:var(--cu);color:#0c0c0c;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone;display:inline}
+.lead{color:var(--mute);font-size:clamp(16px,1.6vw,19px);max-width:62ch;margin-top:22px}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60vw 50vw at 100% 0,rgba(13,74,53,.55),transparent 60%)}
+.btn{--x:0px;--y:0px;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font:700 16px var(--sans);text-decoration:none;border:1.5px solid var(--cu);color:var(--ink);background:transparent;cursor:pointer;transform:translate(var(--x),var(--y));transition:background .25s,color .25s,transform .2s}
+.btn.solid{background:var(--cu);color:#0c0c0c}
+.btn:hover{background:var(--cu2);border-color:var(--cu2);color:#0c0c0c}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--cu2);outline-offset:3px}
+
+/* grain */
+body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:clip-path 1s cubic-bezier(.77,0,.18,1)}
+#loader.out{clip-path:inset(0 0 100% 0)}
+#loader img{width:min(200px,40vw);animation:pop 1.2s cubic-bezier(.2,1.4,.4,1) both}
+#loader .pc{position:absolute;bottom:6vh;right:6vw;font:800 clamp(48px,12vw,140px)/1 var(--sans);color:var(--cu);font-variant-numeric:tabular-nums}
+@keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0;filter:blur(12px)}to{transform:none;opacity:1;filter:none}}
+
+/* cursor */
+#cur,#ring{position:fixed;left:0;top:0;z-index:95;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);display:none}
+#cur{width:8px;height:8px;background:var(--cu2)}
+#ring{width:40px;height:40px;border:1.5px solid var(--cu);transition:width .25s,height .25s,background .25s}
+#ring.big{width:80px;height:80px;background:rgba(194,122,78,.15)}
+@media (pointer:fine){#cur,#ring{display:block}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s}
+nav.solid{background:rgba(10,10,10,.75);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:72px}
+nav .logo{width:38px;mix-blend-mode:lighten}
+nav .links{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500}
+nav .links a{text-decoration:none;color:var(--mute);transition:color .2s}
+nav .links a:hover{color:var(--ink)}
+nav .btn{min-height:44px;padding:0 20px;font-size:14px}
+@media(max-width:900px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 0;overflow:hidden}
+#chart{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+#hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;width:100%}
+#hero .top{grid-column:1/-1}
+.tag{display:inline-block;background:var(--cu);color:#0c0c0c;font-weight:700;font-size:clamp(13px,1.3vw,16px);padding:6px 14px;margin-bottom:26px}
+#hero h1{font-size:clamp(40px,6.4vw,96px);font-weight:800;line-height:.98}
+#hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+#hero h1 .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.9,.2,1)}
+.ready #hero h1 .ln>span{transform:none}
+#hero h1 .ln:nth-child(2)>span{transition-delay:.12s}#hero h1 .ln:nth-child(3)>span{transition-delay:.24s}
+#hero .sub{color:var(--mute);font-size:clamp(16px,1.6vw,19px);margin:0 0 30px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.lock{text-align:right;font-family:var(--serif);line-height:.85}
+.lock .f{font-size:clamp(54px,6.5vw,110px)}
+.lock .a{font-size:clamp(54px,6.5vw,110px);font-style:italic;color:var(--cu);display:block}
+.lock .d{font:600 13px var(--sans);letter-spacing:.3em;border-top:1.5px solid var(--cu);margin-top:14px;padding-top:12px;display:inline-block}
+#count{font-family:var(--sans);display:flex;justify-content:flex-end;gap:clamp(10px,2vw,22px);margin-top:28px;font-variant-numeric:tabular-nums}
+#count div{text-align:center}
+#count b{display:block;font-size:clamp(28px,4vw,50px);font-weight:800;line-height:1}
+#count small{font-size:13px;color:var(--mute)}
+@media(max-width:860px){#hero .wrap{grid-template-columns:1fr}.lock{text-align:left}#count{justify-content:flex-start}}
+
+/* ticker */
+.ticker{position:relative;margin-top:clamp(50px,8vh,90px);border-block:1px solid var(--line);background:rgba(10,10,10,.6);overflow:hidden;white-space:nowrap}
+.ticker .tr{display:inline-flex;animation:mq 40s linear infinite;padding:14px 0}
+.ticker span{font-weight:600;font-size:15px;padding:0 26px;color:var(--mute)}
+.ticker span b{color:var(--ink)}
+.ticker .up{color:#5fd39b}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* big marquee */
+.bigw{overflow:hidden;padding:40px 0}
+.big{padding:clamp(40px,7vw,80px) 0;overflow:hidden;background:var(--cu);color:#0c0c0c;transform:rotate(-2deg);margin:0 -20px}
+.big .tr{display:inline-flex;white-space:nowrap;font:900 clamp(44px,9vw,130px)/1 var(--sans);letter-spacing:-.03em}
+.big .tr span{padding-right:.5em}
+.big .tr i{font:italic 400 1em var(--serif);color:var(--g)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(50px);transition:opacity .9s,transform .9s cubic-bezier(.2,.9,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* hand circles */
+.circ{position:relative;width:110px;height:110px;display:grid;place-items:center;font-weight:800;font-size:34px;margin:0 auto 22px}
+.circ svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.circ path{fill:none;stroke:var(--cu);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1)}
+.in .circ path,.circ.in path{stroke-dashoffset:0}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:80px;text-align:center}
+.stats p{color:var(--mute);max-width:26ch;margin:8px auto 0}
+.stats .circ b{font-size:44px}
+@media(max-width:700px){.stats{grid-template-columns:1fr;gap:50px}}
+
+/* money */
+#money{text-align:center;overflow:hidden}
+#money h2{font-size:clamp(30px,5vw,60px)}
+.cash{position:relative;display:inline-block;margin:60px auto 40px;font:900 clamp(64px,16vw,240px)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cash svg{position:absolute;left:-8%;top:-22%;width:116%;height:144%;overflow:visible}
+.cash path{fill:none;stroke:var(--cu);stroke-width:3;stroke-dasharray:3000;stroke-dashoffset:3000;transition:stroke-dashoffset 2.2s cubic-bezier(.6,0,.2,1) .4s}
+.cash.in path{stroke-dashoffset:0}
+#money .lead{margin:0 auto}
+
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:70px;perspective:900px}
+.role{position:relative;padding:34px 18px 28px;border:1.5px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#151514,#0c0c0c);text-align:center;transform-style:preserve-3d;transition:transform .2s,border-color .3s,background .4s}
+.role:hover{border-color:var(--cu);background:linear-gradient(160deg,#173d2f,#0c0c0c)}
+.role .circ{transform:translateZ(40px)}
+.role h3{transform:translateZ(30px);min-height:2.3em}
+.role p{color:var(--mute);font-size:14.5px;margin-top:8px;transform:translateZ(20px)}
+@media(max-width:1000px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.role:last-child{grid-column:1/-1}}
+@media(max-width:480px){.roles{grid-template-columns:1fr}}
+
+/* days */
+.days{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:30px;align-items:center;margin-top:70px}
+.day{padding:34px;border-radius:24px;background:#121211;border:1px solid rgba(255,255,255,.06)}
+.day .tag{margin-bottom:18px}
+.day h3{color:var(--ink);font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+.day p{color:var(--mute)}
+.day .st{color:var(--cu);font-weight:700;margin-top:14px}
+.arrow{width:110px}
+.arrow path{fill:none;stroke:var(--cu);stroke-width:3;stroke-linecap:round}
+.note{text-align:center;color:var(--mute);margin-top:50px}
+@media(max-width:800px){.days{grid-template-columns:1fr}.arrow{transform:rotate(90deg);margin:0 auto}}
+
+/* schedule */
+.tabs{display:flex;gap:10px;margin-top:50px;flex-wrap:wrap}
+.tabs button{min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:700 15px var(--sans);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--cu);color:#0c0c0c;border-color:var(--cu)}
+.sched-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:20px;margin-top:40px}
+.sched-h b{font-size:clamp(34px,6vw,72px);font-weight:800;line-height:1}
+.sched-h span{color:var(--cu);font-weight:600;letter-spacing:.2em;font-size:13px}
+.sched{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:0}
+.sched li{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center;padding:24px 0;border-top:1px solid rgba(255,255,255,.08);transition:background .3s,padding .3s}
+.sched li:last-child{border-bottom:1px solid rgba(255,255,255,.08)}
+.sched li:hover{background:linear-gradient(90deg,rgba(194,122,78,.14),transparent);padding-left:16px}
+.sched .n{font:800 36px var(--sans);color:transparent;-webkit-text-stroke:1.5px var(--cu)}
+.sched h4{margin:0;font-size:clamp(19px,2.2vw,26px);font-weight:700}
+.sched p{color:var(--mute)}
+@media(max-width:640px){.sched li{grid-template-columns:60px minmax(0,1fr)}.sched li p{grid-column:2}}
+
+/* horizontal stages */
+#stages{padding:0}
+.pin{height:500vh;position:relative}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.stick .head{padding-top:70px;width:100%}
+.rail{display:flex;gap:28px;padding:40px clamp(16px,4vw,40px) 0;will-change:transform}
+.card{flex:0 0 min(560px,82vw);min-height:min(420px,56svh);border-radius:28px;padding:clamp(26px,3vw,42px);background:#121211;border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.card:nth-child(even){background:linear-gradient(150deg,#0f3d2d,#0b1a14)}
+.card .k{font:800 clamp(80px,10vw,140px)/.8 var(--sans);color:transparent;-webkit-text-stroke:1.5px rgba(194,122,78,.6);position:absolute;right:20px;bottom:10px}
+.card .tag{align-self:flex-start;margin-bottom:22px;font-size:13px}
+.card h3{font-size:clamp(28px,3.4vw,44px);color:var(--ink);font-weight:800;margin-bottom:18px}
+.card p{color:#cfc9bf;max-width:44ch}
+.card ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.card li{border:1.5px solid var(--cu);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.bar{height:3px;background:rgba(255,255,255,.08);margin:40px clamp(16px,4vw,40px) 0;border-radius:3px}
+.bar i{display:block;height:100%;width:0;background:var(--cu);border-radius:3px}
+@media(max-width:760px),(prefers-reduced-motion:reduce){.pin{height:auto}.stick{position:static;height:auto;padding:90px 0}.rail{flex-direction:column;transform:none!important}.card{flex:auto;min-height:0}.bar{display:none}}
+
+/* sim */
+#sim{background:linear-gradient(180deg,var(--bg),#06130e 30%,#06130e 70%,var(--bg))}
+.simbox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:50px}
+.screen{border:1.5px solid var(--line);border-radius:24px;background:#070b09;padding:22px;position:relative}
+.screen .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline}
+.screen .px{font:800 clamp(30px,4vw,46px)/1 var(--sans);font-variant-numeric:tabular-nums}
+.screen .chg{font-weight:700}
+.pos{color:#5fd39b}.neg{color:#ff7a6b}
+.screen canvas{width:100%;height:260px;display:block;margin-top:14px}
+.meta{display:flex;gap:24px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-top:10px}
+.meta b{color:var(--ink)}
+.crisis{border-radius:24px;background:#121211;border:1px solid rgba(255,255,255,.07);padding:28px;display:flex;flex-direction:column}
+.crisis .lbl{color:var(--cu);font-weight:700;font-size:14px}
+.crisis h3{color:var(--ink);font-size:clamp(22px,2.4vw,28px);margin:10px 0 18px;line-height:1.2}
+.crisis .opts{display:grid;gap:10px;margin-top:auto}
+.crisis .opts button{min-height:52px;text-align:left;padding:12px 18px;border-radius:14px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 15px var(--sans);cursor:pointer;transition:background .2s,border-color .2s}
+.crisis .opts button:hover{background:rgba(194,122,78,.15);border-color:var(--cu)}
+.crisis .res{color:#cfc9bf;min-height:3.2em;margin-bottom:14px}
+.flash{animation:fl .6s}
+@keyframes fl{0%{box-shadow:0 0 0 0 rgba(194,122,78,.8)}100%{box-shadow:0 0 0 30px rgba(194,122,78,0)}}
+.loop{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;align-items:center}
+.loop span{border:1.5px solid var(--cu);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;transition:background .3s,color .3s}
+.loop span.on{background:var(--cu);color:#0c0c0c}
+.small{color:var(--mute);font-size:13px;margin-top:16px}
+@media(max-width:900px){.simbox{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:50px 20px;margin-top:70px;text-align:center;counter-reset:s}
+.steps p{color:var(--mute);margin-top:4px}
+.steps .circ{font-size:28px}
+.final{margin-top:60px;font-size:clamp(18px,2vw,24px);font-weight:700}
+@media(max-width:800px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* prizes */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:60px;align-items:end}
+.pl{border:1.5px solid var(--line);border-radius:24px;padding:28px;background:#111;position:relative;overflow:hidden}
+.pl:nth-child(1){order:2;padding-top:70px;background:linear-gradient(160deg,#1a4a38,#0d0d0d);border-color:var(--cu)}
+.pl:nth-child(2){order:1;padding-top:44px}.pl:nth-child(3){order:3}
+.pl small{color:var(--cu);font-weight:700;letter-spacing:.15em;font-size:13px}
+.pl b{display:block;font-size:clamp(34px,4.6vw,62px);font-weight:800;line-height:1.1;margin-top:8px;font-variant-numeric:tabular-nums}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:30px;margin-top:40px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;color:var(--mute);font-size:13px;font-weight:600;letter-spacing:.12em;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+td{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08);font-weight:600}
+td:not(:first-child),th:not(:first-child){text-align:right}
+td:not(:first-child){color:var(--cu)}
+.fee{background:var(--cu);color:#0c0c0c;border-radius:24px;padding:30px}
+.fee h3{color:#0c0c0c;font-size:26px}
+.fee .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid rgba(0,0,0,.2);padding:16px 0;margin-top:14px;transition:opacity .3s}
+.fee .row b{font-size:clamp(28px,3vw,38px);font-weight:800}
+.fee .row.off{opacity:.45}
+.fee .row em{font-style:normal;font-size:12px;font-weight:700;background:#0c0c0c;color:var(--cu2);border-radius:99px;padding:3px 10px;margin-left:8px}
+.fee .left{font-weight:700;margin-top:6px}
+@media(max-width:860px){.podium,.pgrid{grid-template-columns:1fr}.pl{order:0!important;padding-top:28px!important}}
+
+/* words */
+.word{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(30px,6vw,80px);align-items:center}
+.word+.word{margin-top:clamp(80px,12vw,140px)}
+.word.flip .ph{order:-1}
+.q{font:400 140px/0.5 var(--serif);color:var(--cu);height:60px;display:block}
+.word blockquote{margin:0;font-size:clamp(17px,1.8vw,21px);color:#d9d3c8}
+.who{margin-top:30px;padding-top:20px;border-top:2px solid var(--cu);display:inline-block}
+.who b{display:block;font-size:22px}
+.who span{color:var(--cu);font-weight:600;font-size:14px}
+.ph{position:relative}
+.ph::before{content:"";position:absolute;inset:24px -24px -24px 24px;border:1.5px solid var(--cu);border-radius:22px}
+.ph img{position:relative;border-radius:22px;width:100%;aspect-ratio:700/844;object-fit:cover;filter:grayscale(.25) contrast(1.05);transition:filter .5s,transform .5s}
+.ph:hover img{filter:none;transform:rotate(-1.5deg) scale(1.02)}
+@media(max-width:800px){.word{grid-template-columns:1fr}.word.flip .ph{order:0}.ph{max-width:420px}}
+
+/* big quote */
+#quote{text-align:center}
+#quote h2{font-size:clamp(32px,5.6vw,78px);max-width:18ch;margin:0 auto}
+#quote .lead{margin:30px auto 0}
+.chant{margin-top:40px;color:var(--cu);font-weight:800;letter-spacing:.18em;font-size:clamp(13px,1.5vw,18px)}
+
+/* info */
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);margin-top:60px}
+.eyebrow{color:var(--cu);font-weight:700;font-size:14px;margin-bottom:12px}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.list li small{display:block;color:var(--mute);font-size:13px}
+.list li span{font-weight:700;font-size:13px;letter-spacing:.08em;white-space:nowrap}
+.list .y{color:var(--cu)}.list .c{color:var(--ink)}.list .no{color:#777}
+.lineup{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.lineup div{border-radius:18px;padding:22px;background:linear-gradient(150deg,#14382b,#111);border:1px solid rgba(255,255,255,.07)}
+.lineup small{color:var(--cu);font-weight:700;font-size:13px}
+.lineup b{display:block;font-size:19px;margin:4px 0}
+.lineup i{font-style:normal;color:var(--cu2);font-size:14px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+.hotel{border:1.5px solid var(--cu);border-radius:18px;padding:22px;margin:18px 0}
+.hotel b{font-size:20px;display:block}
+.hotel small{color:var(--mute);display:block}
+.hotel a{color:var(--cu);font-weight:600}
+.person{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-radius:18px;padding:18px 22px;background:linear-gradient(90deg,#14382b,#151515);border:1px solid rgba(255,255,255,.07);margin-top:12px}
+.person b{display:block;font-size:19px}
+.person small{color:var(--cu);font-weight:600}
+.person a{background:var(--cu);color:#0c0c0c;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:800px){.info{grid-template-columns:1fr}}
+
+/* about */
+.orgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:60px}
+.org{border-radius:24px;padding:30px;background:#111;border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:16px;transition:transform .3s,border-color .3s}
+.org:hover{transform:translateY(-8px);border-color:var(--cu)}
+.org .lg{height:64px;display:flex;align-items:center}
+.org .lg img{max-height:64px;width:auto;border-radius:6px}
+.org h3{color:var(--ink);font-size:22px}
+.org p{color:var(--mute);font-size:15px}
+.org .nums{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.org .nums span{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--mute)}
+.org .nums b{color:var(--cu);font-size:17px;display:block}
+@media(max-width:900px){.orgs{grid-template-columns:1fr}}
+
+/* register */
+#register{background:var(--cu);color:#0c0c0c;overflow:hidden}
+#register h2{font-size:clamp(44px,9vw,140px);letter-spacing:-.04em}
+#register h2 i{font:italic 400 1.05em var(--serif);color:var(--g)}
+#register .lead{color:#1d1208}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:50px}
+.cblock{border-left:2px solid #0c0c0c;padding-left:18px;margin-bottom:26px}
+.cblock small{font-weight:700;letter-spacing:.15em;font-size:13px}
+.cblock a,.cblock p{display:block;font-size:clamp(18px,2.2vw,26px);font-weight:600;text-decoration:none;word-break:break-word}
+#register .person{background:#0c0c0c;color:var(--ink)}
+#register .btn{border-color:#0c0c0c;color:#0c0c0c}
+#register .btn.solid{background:#0c0c0c;color:var(--cu2)}
+#register .btn:hover{background:var(--g);color:var(--ink);border-color:var(--g)}
+.copy{margin-left:8px;min-height:36px;padding:0 12px;border-radius:8px;border:1.5px solid #0c0c0c;background:none;font:700 13px var(--sans);cursor:pointer;vertical-align:middle}
+@media(max-width:800px){.rgrid{grid-template-columns:1fr}}
+
+footer{padding:70px 0 40px;text-align:center}
+footer .pres{color:var(--mute);letter-spacing:.3em;font-size:13px;font-weight:600}
+footer .lgs{display:flex;justify-content:center;align-items:center;gap:30px;flex-wrap:wrap;margin:24px 0}
+footer .lgs img{height:56px;width:auto;mix-blend-mode:lighten}
+footer .lgs .ima{mix-blend-mode:normal;height:52px;border-radius:8px}
+footer .huge{font:400 clamp(60px,15vw,230px)/.9 var(--serif);margin-top:40px;background:linear-gradient(180deg,var(--ink),var(--cu));-webkit-background-clip:text;background-clip:text;color:transparent}
+footer .huge i{font-style:italic}
+footer .fine{color:#6f6a63;font-size:13px;margin-top:30px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#hero h1 .ln>span{transform:none}.circ path,.cash path{stroke-dashoffset:0}body::after{display:none}}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true"><img src="assets/fa-logo.jpg" alt=""><div class="pc" id="pc">0</div></div>
+<div id="cur"></div><div id="ring"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#hero" aria-label="Founders' Affair home"><img class="logo" src="assets/fa-logo.jpg" alt="FA logo"></a>
+    <div class="links">
+      <a href="#about-fa">The fest</a><a href="#stages">Stages</a><a href="#schedule">Schedule</a><a href="#sim">Play</a><a href="#prizes">Prizes</a><a href="#stay">Stay</a><a href="#about">About</a>
+    </div>
+    <a class="btn solid mag" href="#register">Register your team</a>
+  </div>
+</nav>
+
+<header id="hero">
+  <canvas id="chart" aria-hidden="true"></canvas>
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="top">
+      <span class="tag">Introducing a 2-day corporate simulation by EIC</span>
+      <h1><span class="ln"><span>Build the company.</span></span><span class="ln"><span>Move the market.</span></span><span class="ln"><span><span class="hl">Win the investors.</span></span></span></h1>
+    </div>
+    <div>
+      <p class="sub">Five people. Five C-suite roles. One company to build, run and sell in two days.</p>
+      <div class="cta"><a class="btn solid mag" href="#register">Register your team →</a><a class="btn mag" href="#stages">See the 8 stages</a></div>
+    </div>
+    <div class="lock">
+      <span class="f">Founders'</span><span class="a">Affair</span>
+      <span class="d">1 &amp; 2 FEBRUARY 2027 · SAII, PUNE</span>
+      <div id="count" aria-label="Countdown to Founders' Affair">
+        <div><b id="cd-d">00</b><small>days</small></div><div><b id="cd-h">00</b><small>hours</small></div><div><b id="cd-m">00</b><small>mins</small></div><div><b id="cd-s">00</b><small>secs</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="tr" id="tick"></div></div>
+</header>
+
+<section id="about-fa">
+  <div class="glow"></div>
+  <div class="wrap">
+    <h2 class="rv">Not an ordinary competition.<br><span class="hl">An all-India fest.</span></h2>
+    <p class="lead rv">Founders' Affair is not just another entrepreneurs' competition. It is an all-India entrepreneurship fest where teams from colleges across India compete.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<div class="bigw" aria-hidden="true"><div class="big"><div class="tr" id="bigm"></div></div></div>
+
+<section id="money">
+  <div class="wrap">
+    <h2 class="rv">Every team gets a <span class="hl">pocket of money.</span></h2>
+    <div class="cash" id="cash"><svg viewBox="0 0 700 220" preserveAspectRatio="none"><path d="M40 130 C 30 40, 420 10, 640 60 C 720 80, 690 190, 420 205 C 220 215, 20 200, 25 125 C 30 80, 200 40, 380 40"/></svg><span id="cashn">$0</span></div>
+    <p class="lead rv">Your starting capital. Spend it wisely: it's what you'll bid with.</p>
+  </div>
+</section>
+
+<section id="roles">
+  <div class="glow"></div>
+  <div class="wrap">
+    <h2 class="rv">Every team<br><span class="hl">becomes a company.</span></h2>
+    <p class="lead rv">Teams of five take C-suite roles and spend two days building, deciding, surviving crises, moving their stock and convincing investors to fund them.</p>
+    <div class="roles" id="rolesg"></div>
+  </div>
+</section>
+
+<section id="two">
+  <div class="wrap">
+    <h2 class="rv" style="text-align:center">One company. <span class="hl">Two days.</span></h2>
+    <div class="days">
+      <div class="day rv"><span class="tag">Day 1 · 1 February</span><h3>Build and move the market</h3><p>Build, decide, survive, move the market.</p><p class="st">Acquisition Floor · Boardroom Crisis · Stock Market</p></div>
+      <svg class="arrow" viewBox="0 0 110 40" aria-hidden="true"><path d="M5 30 C 40 38, 75 30, 100 12 M88 10 L101 11 L96 24"/></svg>
+      <div class="day rv"><span class="tag">Day 2 · 2 February</span><h3>Build the brand and get funded</h3><p>Brand, sell, pitch, get funded.</p><p class="st">Brand War · Founders' Affair investor marketplace</p></div>
+    </div>
+    <p class="note rv">The simulations are connected. A decision in one stage can change the next.</p>
+  </div>
+</section>
+
+<section id="stages">
+  <div class="pin" id="pin">
+    <div class="stick">
+      <div class="wrap head"><h2>Inside the <span class="hl">simulation.</span></h2></div>
+      <div class="rail" id="rail"></div>
+      <div class="bar"><i id="barI"></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="sim">
+  <div class="wrap">
+    <h2 class="rv">Buy it. Run it.<br><span class="hl">Watch the market react.</span></h2>
+    <p class="lead rv">A taste of the Boardroom ↔ Stock Market loop. Every decision moves your stock. Make the call and see what happens.</p>
+    <div class="simbox rv">
+      <div class="screen" id="screen">
+        <div class="top"><div><small style="color:var(--mute)">YOUR CO. · live</small><div class="px" id="px">$100.00</div></div><div class="chg pos" id="chg">+0.00%</div></div>
+        <canvas id="sc" aria-label="Your company's simulated share price"></canvas>
+        <div class="meta"><span>Cash <b id="cash2">$100,000</b></span><span>Decisions <b id="dec">0</b></span><span>Round <b id="rnd">1</b> / 5</span></div>
+      </div>
+      <div class="crisis">
+        <span class="lbl" id="clbl">Boardroom crisis</span>
+        <h3 id="ctitle">Loading the boardroom…</h3>
+        <p class="res" id="cres" aria-live="polite"></p>
+        <div class="opts" id="copts"></div>
+      </div>
+    </div>
+    <div class="loop" id="loop" aria-hidden="true"></div>
+    <p class="small">A small demo of the idea, with made-up crises. The real Boardroom is harder.</p>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="glow"></div>
+  <div class="wrap">
+    <h2 class="rv">The <span class="hl">schedule.</span></h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t1" aria-selected="true" data-d="0">Day 1 · 1 Feb</button>
+      <button role="tab" id="t2" aria-selected="false" data-d="1">Day 2 · 2 Feb</button>
+    </div>
+    <div class="sched-h"><b id="sh-time"></b><span id="sh-date"></span></div>
+    <ol class="sched" id="schedL"></ol>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap">
+    <h2 class="rv">Eight steps. <span class="hl">One winner.</span></h2>
+    <div class="steps" id="stepsg"></div>
+    <p class="lead rv" style="margin-top:60px">Each simulation has its own winner, except the auction.</p>
+    <p class="final rv"><span class="hl">The overall winner is decided across all eight steps.</span></p>
+  </div>
+</section>
+
+<section id="prizes">
+  <div class="glow"></div>
+  <div class="wrap">
+    <h2 class="rv">Prize pool<br><span class="hl">worth ₹1,00,000+</span></h2>
+    <div class="podium">
+      <div class="pl rv"><small>1ST PLACE</small><b class="num" data-v="50000">₹0</b></div>
+      <div class="pl rv"><small>2ND PLACE</small><b class="num" data-v="25000">₹0</b></div>
+      <div class="pl rv"><small>3RD PLACE</small><b class="num" data-v="12500">₹0</b></div>
+    </div>
+    <div class="pgrid">
+      <div class="rv">
+        <p class="eyebrow">Individual round winners</p>
+        <table><thead><tr><th>ROUND</th><th>1ST PRIZE</th><th>2ND PRIZE</th></tr></thead><tbody id="rounds"></tbody></table>
+      </div>
+      <div class="fee rv">
+        <h3>Registration fee</h3><p>Per team</p>
+        <div class="row" id="fee1"><span>Till 31 December</span><b>₹7,500</b></div>
+        <div class="row" id="fee2"><span>Till 18 January</span><b>₹10,000</b></div>
+        <p class="left" id="feeLeft"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="words">
+  <div class="wrap">
+    <div class="word rv">
+      <div>
+        <h2>A word from<br><span class="hl">our mentor.</span></h2>
+        <span class="q" aria-hidden="true">“</span>
+        <blockquote>Mentoring the Entrepreneurship &amp; Innovation Cell has been one of the most rewarding parts of my journey at SAII. I watch these students turn ideas into plans, and plans into action. Founders' Affair brings that energy to the whole country. For two days you will think, decide and pitch like a real founder, and you will leave sharper than you came. I look forward to welcoming you.</blockquote>
+        <div class="who"><b>Dr. Ashish Kumar</b><span>Faculty Mentor, Entrepreneurship &amp; Innovation Cell</span></div>
+      </div>
+      <div class="ph"><img src="assets/mentor.jpg" alt="Dr. Ashish Kumar" loading="lazy"></div>
+    </div>
+    <div class="word flip rv">
+      <div>
+        <h2>A word from<br><span class="hl">our president.</span></h2>
+        <span class="q" aria-hidden="true">“</span>
+        <blockquote>EIC began with one belief: students should not wait for permission to build. Today it is a community of founders, investors and enablers, and I am truly grateful to lead it. Founders' Affair is the boldest thing we have ever built. Two days, teams from across India, one company per team and plenty of chaos. Bring your team, bring your best ideas, and get ready for something crazy.</blockquote>
+        <div class="who"><b>Prashuk Jain</b><span>President, Entrepreneurship &amp; Innovation Cell</span></div>
+      </div>
+      <div class="ph"><img src="assets/president.jpg" alt="Prashuk Jain" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="quote">
+  <div class="glow"></div>
+  <div class="wrap">
+    <h2 class="rv">“For these two days, this wasn't a college event. <span class="hl">This was my company.</span>”</h2>
+    <p class="lead rv">Pressure, risk, strategy, market swings and team conflict. And in the end, convincing someone else to believe in what you built.</p>
+    <p class="chant rv">BUILD IT. RUN IT. MOVE IT. SELL IT. FUND IT.</p>
+  </div>
+</section>
+
+<section id="stay">
+  <div class="wrap">
+    <h2 class="rv">Before you arrive.<br><span class="hl">Food, stay &amp; more.</span></h2>
+    <div class="info">
+      <div class="rv">
+        <p class="eyebrow">Kit &amp; food</p>
+        <ul class="list" id="food"></ul>
+        <p class="eyebrow" style="margin-top:40px">Line-up</p>
+        <div class="lineup">
+          <div><small>Day 1</small><b>Stand-up comedian</b><i>Revealing soon</i></div>
+          <div><small>Day 2</small><b>DJ night</b><i>Revealing soon</i></div>
+        </div>
+      </div>
+      <div class="rv">
+        <p class="eyebrow">Accommodation</p>
+        <p style="color:#cfc9bf">Delegates arrange their own stay. We recommend the stay below, right next to the event area, and <b style="color:var(--ink)">you get a discounted price when you book it through us.</b></p>
+        <div class="hotel"><b>Sandipani Hometel</b><small>Symbiosis International University, Hill Top Campus, Lavale, Pune 412115</small><a href="https://www.sandipanihometel.com" target="_blank" rel="noopener">www.sandipanihometel.com</a></div>
+        <p style="color:var(--mute);font-size:15px">For accommodation, hospitality or booking queries:</p>
+        <div class="person"><div><b>Mohan Pawar</b><small>Chief Operating Officer</small></div><a href="tel:+917016046501">+91 70160 46501</a></div>
+        <div class="person"><div><b>Palki Bhandari</b><small>Chief Operating Officer</small></div><a href="tel:+918007428987">+91 80074 28987</a></div>
+        <p class="eyebrow" style="margin-top:26px">Email</p>
+        <a href="mailto:connect.foundersaffair@gmail.com" style="font-size:clamp(17px,2vw,22px);font-weight:600;text-decoration:none;word-break:break-word">connect.foundersaffair@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="glow"></div>
+  <div class="wrap">
+    <h2 class="rv">Who's <span class="hl">behind it.</span></h2>
+    <div class="orgs">
+      <div class="org rv">
+        <div class="lg"><img src="assets/saii.jpg" alt="SAII, Symbiosis Artificial Intelligence Institute" style="mix-blend-mode:lighten"></div>
+        <h3>SAII, India's first AI institute</h3>
+        <p>Symbiosis Artificial Intelligence Institute, Pune: a constituent of Symbiosis International (Deemed University), built as a pioneering, inclusive and forward-looking model for AI education in India. It began in July 2025 with two undergraduate programmes, B.Sc. (AI) and B.B.A. (AI), and opens AI to non-engineering learners too.</p>
+        <div class="nums"><span><b>1st</b>AI institute in an Indian university</span><span><b>2025</b>Founding batch</span></div>
+      </div>
+      <div class="org rv">
+        <div class="lg"><img src="assets/eic.jpg" alt="EIC, Entrepreneurship and Innovation Cell" style="mix-blend-mode:lighten"></div>
+        <h3>EIC, the organisers</h3>
+        <p>The Entrepreneurship &amp; Innovation Cell is the student-driven entrepreneurship cell of SAII, Pune. It builds a culture of entrepreneurship on campus by bringing students, founders and investors together. Past events include My Startup Valley and Noventis, and next is Founders' Affair.</p>
+        <div class="nums"><span><b>60 · 40 · 20</b>founders, investors, enablers</span><span><b>Maharashtra</b>recognised statewide</span></div>
+      </div>
+      <div class="org rv">
+        <div class="lg"><img src="assets/ima.jpg" alt="IMA SAII Student Chapter"></div>
+        <h3>IMA, our collaborator</h3>
+        <p>Founded over 100 years ago in the USA, the Institute of Management Accountants is a globally recognised association for finance and accounting professionals. The IMA SAII Student Chapter, established in 2026 under the IMA Pune Chapter, empowers future finance leaders through learning, leadership, industry exposure and global connections.</p>
+        <div class="nums"><span><b>100+ years</b>global association</span><span><b>3rd</b>student chapter of IMA Pune</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="register">
+  <div class="wrap">
+    <h2 class="rv">Bring your <i>five.</i></h2>
+    <p class="lead rv">Teams of five from any college in India. Early-bird fee of ₹7,500 per team runs till 31 December, then ₹10,000 till 18 January. Reach out and lock your seat on the Acquisition Floor.</p>
+    <div class="rgrid">
+      <div class="rv">
+        <div class="cblock"><small>EMAIL</small><a href="mailto:foundersaffair@gmail.com" id="em">foundersaffair@gmail.com</a><button class="copy" data-c="foundersaffair@gmail.com">Copy</button></div>
+        <div class="cblock"><small>INSTAGRAM</small><a href="https://instagram.com/eic.foundersaffair" target="_blank" rel="noopener">@eic.foundersaffair</a><a href="https://instagram.com/eic.saii" target="_blank" rel="noopener">@eic.saii</a></div>
+        <div class="cta" style="margin-top:30px"><a class="btn solid mag" id="regBtn" href="mailto:foundersaffair@gmail.com?subject=Founders'%20Affair%20registration">Register your team →</a></div>
+      </div>
+      <div class="rv">
+        <div class="person"><div><b>Shloka Reddy</b><small>Chief Relations Officer</small></div><a href="tel:+919573318444">95733 18444</a></div>
+        <div class="person"><div><b>Neil Jacob</b><small>Chief Administrative Officer</small></div><a href="tel:+918891635091">88916 35091</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="pres">PRESENTED BY</p>
+    <div class="lgs"><img src="assets/saii.jpg" alt="SAII"><img src="assets/eic.jpg" alt="EIC"><img class="ima" src="assets/ima.jpg" alt="IMA SAII Student Chapter"></div>
+    <div class="huge">Founders' <i>Affair</i></div>
+    <p class="fine">1 &amp; 2 February 2027 · SAII, Lavale, Pune · Entrepreneurship &amp; Innovation Cell</p>
+  </div>
+</footer>
+
+<script>
+{
+// Set this to your registration form link (Google Form, Unstop, etc.) and every Register button will use it.
+const REG_URL = "";
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const circle = () => `<svg viewBox="0 0 110 110" aria-hidden="true"><path d="M60 8 C 95 10, 106 45, 100 70 C 92 100, 50 108, 25 92 C 2 76, 4 35, 28 18 C 45 6, 70 4, 86 16"/></svg>`;
+
+if (REG_URL) $$('a[href="#register"], #regBtn').forEach(a => { a.href = REG_URL; a.target = '_blank'; a.rel = 'noopener'; });
+
+/* data */
+const stats = [["8","Eight stages","From the auction to the investor cheques."],["5","Teams of five","Five C-suite roles, one company per team."],["2","Two days","1 & 2 February 2027 at SAII, Pune."]];
+const roles = [["CEO","Final decision-maker","Strategy, leadership, final calls"],["CFO","Financial brain","Finance, valuation, stock market"],["CMO","Voice of the company","Marketing, branding, customers"],["COO","Execution engine","Operations and supply chain"],["CTO","Future-growth lead","Technology, innovation, scale"]];
+const cards = [
+  ["Day 1 · Stage 1","The auction: bid for your product.","Every product is up for grabs: all products go on the floor together. Every team competes, bidding against all other teams for the product they want. Then make the product you chose a brand people believe in.",["Your product","Your brand","Your bid"]],
+  ["Day 1 · Acquisition Floor","Bid with limited information.","Bid simulated capital with limited information. Walk away with a business, remaining cash and a starting edge.",["$100,000 to start","Limited info"]],
+  ["Day 1 · Boardroom Crisis","Every decision moves your stock.","Rivals, supplier hikes, regulation, outages. The boardroom decides, and the market reacts in real time.",["Rivals","Supplier hikes","Regulation","Outages"]],
+  ["Day 1 · Stock Market","Runs all day.","The CFO and one market member buy, sell and manage cash while the rest sit in the Boardroom.",["Decision","Market reaction","CFO responds"]],
+  ["Day 1 · Marketing round","Make them believe in you.","Each team builds its own brand kit, creates digital ads that put the product in front of the right audience, and plans how the brand reaches customers and wins them over.",["Colour palette","Logo","Tagline","Digital ads","Strategy"]],
+  ["Day 2 · The Brand War","Why should anyone care?","Pitch your company as pre-launched. Cover everything related to your company. Build the campaign: identity, tagline, social strategy, positioning and promotion. Then survive the curveballs and adapt your plan when they hit.",["Pre-launched","Campaign","Curveballs"]],
+  ["Day 2 · Investor marketplace","Run your stall. Face the investors.","Each team runs a company stall. Investors walk the floor and question your decisions, finances and strategy. Each investor holds limited simulated capital and writes a cheque to teams they believe in. All cheques are totalled. Highest total wins.",["Product","Business model","Campaign","Stock journey","Future plans"]]
+];
+const sched = [
+  {t:"8:00 AM to 8:30 PM",d:"1 FEBRUARY 2027",i:[["Registration","Teams check in"],["Opening ceremony","The fest begins"],["Product auction","Bid for your product"],["Stock market simulation","Trade and manage cash"],["Marketing simulation","Build your brand"],["Fun activities","Time to unwind"],["Stand-up comedy show","End the day laughing"]]},
+  {t:"9:00 AM to 9:30 PM",d:"2 FEBRUARY 2027",i:[["Pitch round","The Brand War"],["The Founders' Affair","The carnival: the investor marketplace"],["Closing & award ceremony","Winners announced"],["DJ night","Celebrate the finish"]]}
+];
+const steps = [["Acquire","Buy your foundation"],["Operate","Boardroom decisions"],["Move the market","Decisions hit your stock"],["Manage","CFO reacts to the market"],["Build the brand","Earn belief"],["Pitch","Take it to the marketplace"],["Get funded","Win the cheques"],["Win","Highest total cheque value"]];
+const rounds = ["Marketing Round","Trading Round","Pitch Round","The Founders' Affair"];
+const food = [["Delegate kit","Collected at registration, Day 1","INCLUDED","y"],["Refreshments, lunch & snacks","Both days","INCLUDED","y"],["Dinner, Day 2","We serve it, you buy the coupon","COUPON","c"],["Breakfast","Both days","NOT PROVIDED","no"],["Dinner, Day 1","Make your own plans","NOT PROVIDED","no"]];
+const tick = ["<b>FOUNDERS' AFFAIR</b> <span class='up'>▲ 1 & 2 FEB 2027</span>","<b>STARTING CAPITAL</b> $100,000","<b>PRIZE POOL</b> <span class='up'>▲ ₹1,00,000+</span>","<b>TEAMS</b> 5 C-SUITE ROLES","<b>STAGES</b> 8","<b>VENUE</b> SAII, PUNE","<b>EARLY BIRD</b> ₹7,500 TILL 31 DEC","<b>ALL-INDIA</b> <span class='up'>▲ OPEN</span>","<b>DAY 2</b> DJ NIGHT"];
+
+/* render */
+$('#stats').innerHTML = stats.map(s => `<div class="rv"><div class="circ">${circle()}<b>${s[0]}</b></div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+$('#rolesg').innerHTML = roles.map(r => `<div class="role rv tilt"><div class="circ">${circle()}<span style="font-size:26px">${r[0]}</span></div><h3>${r[1]}</h3><p>${r[2]}</p></div>`).join('');
+$('#rail').innerHTML = cards.map((c,i) => `<article class="card"><span class="tag">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p><ul>${c[3].map(x=>`<li>${x}</li>`).join('')}</ul><span class="k" aria-hidden="true">${String(i+1).padStart(2,'0')}</span></article>`).join('');
+$('#stepsg').innerHTML = steps.map((s,i) => `<div class="rv" style="transition-delay:${(i%4)*.08}s"><div class="circ">${circle()}<span>${String(i+1).padStart(2,'0')}</span></div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+$('#rounds').innerHTML = rounds.map(r => `<tr><td>${r}</td><td>₹3,000</td><td>₹1,500</td></tr>`).join('');
+$('#food').innerHTML = food.map(f => `<li><div>${f[0]}<small>${f[1]}</small></div><span class="${f[3]}">${f[2]}</span></li>`).join('');
+const tk = tick.map(t => `<span>${t}</span>`).join('');
+$('#tick').innerHTML = tk + tk;
+const bm = `<span>BUILD IT.</span><span><i>run it.</i></span><span>MOVE IT.</span><span><i>sell it.</i></span><span>FUND IT.</span>`;
+$('#bigm').innerHTML = bm + bm + bm;
+
+/* schedule tabs */
+function showDay(d){
+  $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.d == d));
+  $('#sh-time').textContent = sched[d].t; $('#sh-date').textContent = sched[d].d;
+  $('#schedL').innerHTML = sched[d].i.map((x,i) => `<li><span class="n">${String(i+1).padStart(2,'0')}</span><h4>${x[0]}</h4><p>${x[1]}</p></li>`).join('');
+}
+$$('.tabs button').forEach(b => b.addEventListener('click', () => showDay(+b.dataset.d)));
+showDay(0);
+
+/* big marquee animation (scroll-linked) */
+const bigT = $('#bigm');
+
+/* loader */
+const loader = $('#loader'); let p = 0;
+function finishLoad(){ loader.classList.add('out'); document.body.classList.add('ready'); setTimeout(() => loader.remove(), 1100); }
+if (RM) { loader.remove(); document.body.classList.add('ready'); }
+else { const li = setInterval(() => { p = Math.min(100, p + Math.ceil(Math.random()*9)); $('#pc').textContent = p; if (p >= 100){ clearInterval(li); setTimeout(finishLoad, 250); } }, 35); }
+
+/* countdown (event starts 1 Feb 2027, 8:00 AM IST) */
+const start = new Date('2027-02-01T08:00:00+05:30').getTime();
+const pad = n => String(n).padStart(2,'0');
+function cd(){
+  let t = Math.max(0, start - Date.now()) / 1000;
+  $('#cd-d').textContent = pad(Math.floor(t/86400)); $('#cd-h').textContent = pad(Math.floor(t%86400/3600));
+  $('#cd-m').textContent = pad(Math.floor(t%3600/60)); $('#cd-s').textContent = pad(Math.floor(t%60));
+}
+cd(); setInterval(cd, 1000);
+
+/* early bird fee: local dates */
+const now = new Date(), y = now.getFullYear();
+const eb = new Date(2026, 11, 31, 23, 59, 59), late = new Date(2027, 0, 18, 23, 59, 59);
+if (now <= eb){ $('#fee1 span').insertAdjacentHTML('beforeend','<em>NOW</em>'); $('#fee2').classList.add('off'); const d = Math.ceil((eb-now)/864e5); $('#feeLeft').textContent = `Early bird ends in ${d} day${d===1?'':'s'}.`; }
+else if (now <= late){ $('#fee1').classList.add('off'); $('#fee2 span').insertAdjacentHTML('beforeend','<em>NOW</em>'); const d = Math.ceil((late-now)/864e5); $('#feeLeft').textContent = `Registration closes in ${d} day${d===1?'':'s'}.`; }
+else { $('#fee1').classList.add('off'); $('#fee2').classList.add('off'); $('#feeLeft').textContent = 'Registration is closed.'; }
+
+/* count-up */
+function countUp(el, to, pre, fmt){
+  if (RM){ el.textContent = pre + fmt(to); return; }
+  const t0 = performance.now(), dur = 1800;
+  const f = t => { const k = Math.min(1,(t-t0)/dur), e = 1 - (1-k)**4; el.textContent = pre + fmt(Math.round(to*e)); if (k<1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+const usd = n => n.toLocaleString('en-US'), inr = n => n.toLocaleString('en-IN');
+
+/* reveal observer */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target; el.classList.add('in'); io.unobserve(el);
+  if (el.id === 'cash') countUp($('#cashn'), 100000, '$', usd);
+  if (el.classList.contains('num')) countUp(el, +el.dataset.v, '₹', inr);
+}), {threshold:.2});
+$$('.rv, #cash, .num, .circ').forEach(el => io.observe(el));
+
+/* nav + scroll stuff */
+const nav = $('#nav'), pin = $('#pin'), rail = $('#rail'), barI = $('#barI');
+function onScroll(){
+  nav.classList.toggle('solid', scrollY > 40);
+  bigT.style.transform = `translateX(${-(scrollY*0.35 % (bigT.scrollWidth/3))}px)`;
+  if (innerWidth > 760 && !RM){
+    const r = pin.getBoundingClientRect(), total = pin.offsetHeight - innerHeight;
+    const k = Math.min(1, Math.max(0, -r.top / total));
+    const max = rail.scrollWidth - innerWidth;
+    rail.style.transform = `translateX(${-max*k}px)`; barI.style.width = (k*100) + '%';
+  } else rail.style.transform = '';
+}
+addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll); onScroll();
+
+/* cursor + magnetic + tilt */
+if (matchMedia('(pointer:fine)').matches && !RM){
+  const cur = $('#cur'), ring = $('#ring'); let mx = innerWidth/2, my = innerHeight/2, rx = mx, ry = my;
+  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx+'px'; cur.style.top = my+'px'; });
+  const loopC = () => { rx += (mx-rx)*.18; ry += (my-ry)*.18; ring.style.left = rx+'px'; ring.style.top = ry+'px'; requestAnimationFrame(loopC); }; loopC();
+  $$('a,button,.role,.card').forEach(el => { el.addEventListener('mouseenter', () => ring.classList.add('big')); el.addEventListener('mouseleave', () => ring.classList.remove('big')); });
+  $$('.mag').forEach(b => {
+    b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', (e.clientX-r.left-r.width/2)*.3+'px'); b.style.setProperty('--y', (e.clientY-r.top-r.height/2)*.4+'px'); });
+    b.addEventListener('mouseleave', () => { b.style.setProperty('--x','0px'); b.style.setProperty('--y','0px'); });
+  });
+  $$('.tilt').forEach(c => {
+    c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(), x = (e.clientX-r.left)/r.width-.5, yy = (e.clientY-r.top)/r.height-.5; c.style.transform = `rotateY(${x*18}deg) rotateX(${-yy*18}deg)`; });
+    c.addEventListener('mouseleave', () => c.style.transform = '');
+  });
+}
+
+/* hero chart canvas */
+const cv = $('#chart'), cx = cv.getContext('2d');
+let W, H, pts = [], parts = [];
+function sizeHero(){
+  const dpr = Math.min(2, devicePixelRatio||1);
+  W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+  pts = []; let v = H*.75;
+  for (let x = 0; x <= W + 40; x += 14){ v += (Math.random()-.56)*22; v = Math.min(H*.9, Math.max(H*.2, v)); pts.push([x, v]); }
+  parts = Array.from({length: Math.round(W/22)}, () => [Math.random()*W, Math.random()*H, Math.random()*1.6+.3, Math.random()*.4+.1]);
+}
+const heroRO = new ResizeObserver(sizeHero); heroRO.observe(cv);
+let off = 0, last = 0;
+function drawHero(t){
+  if (!W){ requestAnimationFrame(drawHero); return; }
+  cx.clearRect(0,0,W,H);
+  // grid
+  cx.strokeStyle = 'rgba(255,255,255,.045)'; cx.lineWidth = 1;
+  for (let x = (-off % 80); x < W; x += 80){ cx.beginPath(); cx.moveTo(x,0); cx.lineTo(x,H); cx.stroke(); }
+  for (let y = 0; y < H; y += 80){ cx.beginPath(); cx.moveTo(0,y); cx.lineTo(W,y); cx.stroke(); }
+  // particles
+  parts.forEach(p => { p[1] -= p[3]; if (p[1] < 0) p[1] = H; cx.fillStyle = 'rgba(224,160,116,.35)'; cx.beginPath(); cx.arc(p[0],p[1],p[2],0,7); cx.fill(); });
+  // line
+  if (!RM && t - last > 60){ last = t; off += 14; pts.shift(); const lv = pts[pts.length-1][1]; let v = lv + (Math.random()-.56)*24; v = Math.min(H*.9, Math.max(H*.2, v)); pts.push([0, v]); }
+  const sx = i => i*14 - (RM ? 0 : ((t-last)/60)*14);
+  const g = cx.createLinearGradient(0,0,0,H); g.addColorStop(0,'rgba(194,122,78,.28)'); g.addColorStop(1,'rgba(13,74,53,0)');
+  cx.beginPath(); pts.forEach((p,i) => i ? cx.lineTo(sx(i), p[1]) : cx.moveTo(sx(i), p[1])); cx.lineTo(sx(pts.length-1), H); cx.lineTo(sx(0), H); cx.closePath(); cx.fillStyle = g; cx.fill();
+  cx.beginPath(); pts.forEach((p,i) => i ? cx.lineTo(sx(i), p[1]) : cx.moveTo(sx(i), p[1]));
+  cx.strokeStyle = '#c27a4e'; cx.lineWidth = 2.5; cx.shadowColor = '#c27a4e'; cx.shadowBlur = 18; cx.stroke(); cx.shadowBlur = 0;
+  const lp = pts[pts.length-3]; if (lp){ cx.fillStyle = '#e0a074'; cx.beginPath(); cx.arc(sx(pts.length-3), lp[1], 5 + Math.sin(t/200)*2, 0, 7); cx.fill(); }
+  requestAnimationFrame(drawHero);
+}
+requestAnimationFrame(drawHero);
+
+/* boardroom sim */
+const crises = [
+  {t:"A rival just launched a cheaper copy of your product.", o:[["Cut prices to match", -6, -8000, "Margins thin out. The market isn't impressed."],["Double down on brand and quality", 9, -12000, "Investors love conviction. Stock climbs."],["Ignore it", -11, 0, "Customers drift away. Analysts notice."]]},
+  {t:"Your main supplier announces a 25% price hike.", o:[["Absorb the cost", -4, -15000, "Cash takes a hit, but customers stay loyal."],["Switch to a new supplier", 7, -6000, "Smart sourcing. The market rewards agility."],["Pass it on to customers", -8, 5000, "Sales slow. Your stock wobbles."]]},
+  {t:"A new regulation lands on your industry overnight.", o:[["Comply early and announce it", 8, -7000, "Trust goes up. So does your price."],["Lobby and wait", -5, -3000, "Uncertainty spooks traders."],["Find a loophole", -14, 4000, "Headlines turn ugly. Stock tanks."]]},
+  {t:"Outage! Your service is down for six hours.", o:[["Own it publicly and compensate users", 5, -9000, "Honesty pays. Recovery is quick."],["Stay quiet and fix it", -9, 0, "Screenshots go viral. Not good."],["Blame the cloud provider", -6, 0, "Nobody buys it."]]},
+  {t:"An investor offers a bridge round at a steep discount.", o:[["Take it, cash is king", -3, 25000, "Runway extended, valuation diluted."],["Negotiate harder", 6, 15000, "Bold move lands. Market likes it."],["Walk away", 2, 0, "Confidence signals strength. Mild bump."]]}
+];
+const loopSteps = ["Decision","Company impact","Market reaction","CFO responds","Consequences","Feedback"];
+$('#loop').innerHTML = '<b style="margin-right:6px">The loop:</b>' + loopSteps.map(s => `<span>${s}</span>`).join('');
+const sc = $('#sc'), sx2 = sc.getContext('2d');
+let price = 100, hist = [100], cashV = 100000, round = 0, decs = 0, target = 100, busy = false;
+function drawSim(){
+  const dpr = Math.min(2, devicePixelRatio||1), w = sc.clientWidth, h = sc.clientHeight;
+  if (sc.width !== w*dpr){ sc.width = w*dpr; sc.height = h*dpr; }
+  sx2.setTransform(dpr,0,0,dpr,0,0); sx2.clearRect(0,0,w,h);
+  const mn = Math.min(...hist) - 5, mx = Math.max(...hist) + 5, n = Math.max(40, hist.length);
+  const X = i => i/(n-1)*w, Y = v => h - (v-mn)/(mx-mn)*h;
+  sx2.strokeStyle = 'rgba(255,255,255,.06)'; for (let i = 1; i < 4; i++){ sx2.beginPath(); sx2.moveTo(0,h*i/4); sx2.lineTo(w,h*i/4); sx2.stroke(); }
+  sx2.setLineDash([4,6]); sx2.strokeStyle = 'rgba(255,255,255,.25)'; sx2.beginPath(); sx2.moveTo(0,Y(100)); sx2.lineTo(w,Y(100)); sx2.stroke(); sx2.setLineDash([]);
+  sx2.fillStyle = 'rgba(255,255,255,.4)'; sx2.font = '12px Poppins, sans-serif'; sx2.fillText('IPO $100', 6, Y(100)-6);
+  const up = price >= 100, col = up ? '#5fd39b' : '#ff7a6b';
+  const g = sx2.createLinearGradient(0,0,0,h); g.addColorStop(0, up ? 'rgba(95,211,155,.25)' : 'rgba(255,122,107,.25)'); g.addColorStop(1,'rgba(0,0,0,0)');
+  sx2.beginPath(); hist.forEach((v,i) => i ? sx2.lineTo(X(i),Y(v)) : sx2.moveTo(X(i),Y(v))); sx2.lineTo(X(hist.length-1),h); sx2.lineTo(0,h); sx2.closePath(); sx2.fillStyle = g; sx2.fill();
+  sx2.beginPath(); hist.forEach((v,i) => i ? sx2.lineTo(X(i),Y(v)) : sx2.moveTo(X(i),Y(v))); sx2.strokeStyle = col; sx2.lineWidth = 2.5; sx2.stroke();
+  sx2.fillStyle = col; sx2.beginPath(); sx2.arc(X(hist.length-1), Y(price), 4.5, 0, 7); sx2.fill();
+  $('#px').textContent = '$' + price.toFixed(2);
+  const ch = (price-100); $('#chg').textContent = (ch>=0?'+':'') + ch.toFixed(2) + '%'; $('#chg').className = 'chg ' + (ch>=0?'pos':'neg');
+}
+const simRO = new ResizeObserver(drawSim); simRO.observe(sc);
+setInterval(() => {
+  const drift = (target - price) * .25 + (Math.random()-.5) * 1.2;
+  price = Math.max(5, price + drift); hist.push(price); if (hist.length > 120) hist.shift(); drawSim();
+}, 260);
+function showCrisis(){
+  if (round >= crises.length){
+    const v = price;
+    $('#clbl').textContent = 'Final bell';
+    $('#ctitle').textContent = v >= 115 ? 'Investors are lining up with cheques. You were born for this.' : v >= 100 ? 'You survived the boardroom. Investors are curious.' : 'Rough day on the market. Real founders come back stronger.';
+    $('#copts').innerHTML = '<button id="again">Play again ↻</button>';
+    $('#again').onclick = () => { price = 100; target = 100; hist = [100]; cashV = 100000; round = 0; decs = 0; $('#cres').textContent = ''; upd(); showCrisis(); };
+    return;
+  }
+  const c = crises[round];
+  $('#clbl').textContent = `Boardroom crisis ${round+1}`; $('#ctitle').textContent = c.t;
+  $('#copts').innerHTML = c.o.map((o,i) => `<button data-i="${i}">${o[0]}</button>`).join('');
+  $$('#copts button').forEach(b => b.addEventListener('click', () => choose(+b.dataset.i)));
+}
+function upd(){ $('#cash2').textContent = '$' + usd(cashV); $('#dec').textContent = decs; $('#rnd').textContent = Math.min(round+1, crises.length); }
+function choose(i){
+  if (busy) return; busy = true;
+  const o = crises[round].o[i];
+  target = Math.max(10, target * (1 + (o[1] + (Math.random()-.5)*3)/100));
+  cashV += o[2]; decs++; $('#cres').textContent = o[3];
+  const sp = $$('#loop span'); sp.forEach((s,k) => setTimeout(() => { sp.forEach(z => z.classList.remove('on')); s.classList.add('on'); if (k === sp.length-1) setTimeout(() => s.classList.remove('on'), 400); }, k*170));
+  $('#screen').classList.remove('flash'); void $('#screen').offsetWidth; $('#screen').classList.add('flash');
+  round++; upd();
+  setTimeout(() => { busy = false; showCrisis(); }, 1400);
+}
+upd(); showCrisis();
+
+/* copy buttons */
+$$('.copy').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.c); b.textContent = 'Copied'; } catch { b.textContent = 'Select & copy'; }
+  setTimeout(() => b.textContent = 'Copy', 1800);
+}));
+}
+</script>
+</body>
+</html>
