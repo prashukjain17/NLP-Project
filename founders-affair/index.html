@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Founders' Affair 2027</title>
-<meta name="claude:search" content="Event website for Founders' Affair, a two-day all-India corporate simulation fest on 1 and 2 February 2027 at SAII, Pune, run by the Entrepreneurship and Innovation Cell. Visitors read the schedule, the eight stages, the prize pool and fees, try a small boardroom crisis game with a live stock chart, and find contacts to register. Dark black, copper and deep green design with a live countdown, ticker and scroll animations, like a startup launch page.">
+<meta name="claude:search" content="Event website for Founders' Affair, a two-day all-India corporate simulation fest on 1 and 2 February 2027 at SAII, Pune, run by the Entrepreneurship and Innovation Cell. Visitors read the schedule, the five stages, the prize pool and fees, try a small boardroom crisis game with a live stock chart, and find contacts to register. Dark black, copper and deep green design with a live countdown, ticker and scroll animations, like a startup launch page.">
 <meta name="description" content="Founders' Affair: a 2-day all-India corporate simulation by EIC, SAII Pune. Build the company. Move the market. Win the investors. 1 & 2 February 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,17 +42,30 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 @keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0;filter:blur(12px)}to{transform:none;opacity:1;filter:none}}
 
 /* cursor */
-#cur,#ring{position:fixed;left:0;top:0;z-index:95;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);display:none}
-#cur{width:8px;height:8px;background:var(--cu2)}
-#ring{width:40px;height:40px;border:1.5px solid var(--cu);transition:width .25s,height .25s,background .25s}
-#ring.big{width:80px;height:80px;background:rgba(194,122,78,.15)}
-@media (pointer:fine){#cur,#ring{display:block}}
+#xh{position:fixed;inset:0;z-index:95;pointer-events:none;display:none;opacity:0;transition:opacity .3s}
+#xh.on{opacity:1}
+#xh .lv,#xh .lh{position:absolute;left:0;top:0}
+#xh .lv{width:0;height:100%;border-left:1px dashed rgba(224,160,116,.28)}
+#xh .lh{height:0;width:100%;border-top:1px dashed rgba(224,160,116,.28)}
+#xh .ret{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;transition:width .25s,height .25s,margin .25s,transform .25s}
+#xh .ret i{position:absolute;width:9px;height:9px;border:2px solid var(--cu2)}
+#xh .ret i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}#xh .ret i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+#xh .ret i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}#xh .ret i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+#xh .ret b{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:var(--cu2);border-radius:50%}
+#xh.hot .ret{width:54px;height:54px;margin:-27px 0 0 -27px;transform:rotate(45deg)}
+#xh .py,#xh .px2{position:absolute;font:700 12px/1 var(--sans);font-variant-numeric:tabular-nums;background:var(--cu);color:#0c0c0c;padding:6px 8px;border-radius:4px;white-space:nowrap}
+#xh .py{right:0;top:0;transform:translateY(-50%)}
+#xh .px2{left:0;bottom:0;transform:translateX(-50%)}
+#xh.hot .py{background:#5fd39b}
+.pop{position:fixed;z-index:96;pointer-events:none;font:800 18px var(--sans);color:#5fd39b;transform:translate(-50%,-50%);animation:rise .9s ease-out forwards}
+@keyframes rise{to{transform:translate(-50%,-160%);opacity:0}}
+@media (pointer:fine){#xh{display:block}html.xh,html.xh *{cursor:none!important}}
 
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s}
 nav.solid{background:rgba(10,10,10,.75);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
 nav .wrap{display:flex;align-items:center;gap:24px;height:72px}
-nav .logo{width:38px;mix-blend-mode:lighten}
+nav .logo{height:46px;width:auto}
 nav .links{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:500}
 nav .links a{text-decoration:none;color:var(--mute);transition:color .2s}
 nav .links a:hover{color:var(--ink)}
@@ -61,7 +74,7 @@ nav .btn{min-height:44px;padding:0 20px;font-size:14px}
 
 /* hero */
 #hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 0;overflow:hidden}
-#chart{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+#chart{position:absolute;inset:0;width:100%;height:100%;opacity:.6;-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 30%,#000 70%);mask-image:linear-gradient(180deg,transparent 0,transparent 30%,#000 70%)}
 #hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;width:100%}
 #hero .top{grid-column:1/-1}
 .tag{display:inline-block;background:var(--cu);color:#0c0c0c;font-weight:700;font-size:clamp(13px,1.3vw,16px);padding:6px 14px;margin-bottom:26px}
@@ -161,7 +174,7 @@ nav .btn{min-height:44px;padding:0 20px;font-size:14px}
 
 /* horizontal stages */
 #stages{padding:0}
-.pin{height:500vh;position:relative}
+.pin{height:380vh;position:relative}
 .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .stick .head{padding-top:70px;width:100%}
 .rail{display:flex;gap:28px;padding:40px clamp(16px,4vw,40px) 0;will-change:transform}
@@ -204,11 +217,11 @@ nav .btn{min-height:44px;padding:0 20px;font-size:14px}
 @media(max-width:900px){.simbox{grid-template-columns:1fr}}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:50px 20px;margin-top:70px;text-align:center;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:50px 20px;margin-top:70px;text-align:center;counter-reset:s}
 .steps p{color:var(--mute);margin-top:4px}
 .steps .circ{font-size:28px}
 .final{margin-top:60px;font-size:clamp(18px,2vw,24px);font-weight:700}
-@media(max-width:800px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps>div:last-child{grid-column:1/-1}}
 
 /* prizes */
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:60px;align-items:end}
@@ -307,6 +320,7 @@ td:not(:first-child){color:var(--cu)}
 @media(max-width:800px){.rgrid{grid-template-columns:1fr}}
 
 footer{padding:70px 0 40px;text-align:center}
+footer .falogo{width:min(180px,40vw);margin:0 auto 50px;filter:drop-shadow(0 20px 60px rgba(13,74,53,.6))}
 footer .pres{color:var(--mute);letter-spacing:.3em;font-size:13px;font-weight:600}
 footer .lgs{display:flex;justify-content:center;align-items:center;gap:30px;flex-wrap:wrap;margin:24px 0}
 footer .lgs img{height:56px;width:auto;mix-blend-mode:lighten}
@@ -320,12 +334,12 @@ footer .fine{color:#6f6a63;font-size:13px;margin-top:30px}
 </head>
 <body>
 
-<div id="loader" aria-hidden="true"><img src="assets/fa-logo.jpg" alt=""><div class="pc" id="pc">0</div></div>
-<div id="cur"></div><div id="ring"></div>
+<div id="loader" aria-hidden="true"><img src="assets/fa-logo.png" alt=""><div class="pc" id="pc">0</div></div>
+<div id="xh" aria-hidden="true"><div class="lv"></div><div class="lh"></div><div class="ret"><i></i><i></i><i></i><i></i><b></b></div><span class="py"></span><span class="px2"></span></div>
 
 <nav id="nav">
   <div class="wrap">
-    <a href="#hero" aria-label="Founders' Affair home"><img class="logo" src="assets/fa-logo.jpg" alt="FA logo"></a>
+    <a href="#hero" aria-label="Founders' Affair home"><img class="logo" src="assets/fa-logo.png" alt="Founders' Affair logo"></a>
     <div class="links">
       <a href="#about-fa">The fest</a><a href="#stages">Stages</a><a href="#schedule">Schedule</a><a href="#sim">Play</a><a href="#prizes">Prizes</a><a href="#stay">Stay</a><a href="#about">About</a>
     </div>
@@ -343,7 +357,7 @@ footer .fine{color:#6f6a63;font-size:13px;margin-top:30px}
     </div>
     <div>
       <p class="sub">Five people. Five C-suite roles. One company to build, run and sell in two days.</p>
-      <div class="cta"><a class="btn solid mag" href="#register">Register your team →</a><a class="btn mag" href="#stages">See the 8 stages</a></div>
+      <div class="cta"><a class="btn solid mag" href="#register">Register your team →</a><a class="btn mag" href="#stages">See the 5 stages</a></div>
     </div>
     <div class="lock">
       <span class="f">Founders'</span><span class="a">Affair</span>
@@ -388,9 +402,9 @@ footer .fine{color:#6f6a63;font-size:13px;margin-top:30px}
   <div class="wrap">
     <h2 class="rv" style="text-align:center">One company. <span class="hl">Two days.</span></h2>
     <div class="days">
-      <div class="day rv"><span class="tag">Day 1 · 1 February</span><h3>Build and move the market</h3><p>Build, decide, survive, move the market.</p><p class="st">Acquisition Floor · Boardroom Crisis · Stock Market</p></div>
+      <div class="day rv"><span class="tag">Day 1 · 1 February</span><h3>Build and move the market</h3><p>Build, decide, survive, move the market.</p><p class="st">Auction · Stock Market · Marketing</p></div>
       <svg class="arrow" viewBox="0 0 110 40" aria-hidden="true"><path d="M5 30 C 40 38, 75 30, 100 12 M88 10 L101 11 L96 24"/></svg>
-      <div class="day rv"><span class="tag">Day 2 · 2 February</span><h3>Build the brand and get funded</h3><p>Brand, sell, pitch, get funded.</p><p class="st">Brand War · Founders' Affair investor marketplace</p></div>
+      <div class="day rv"><span class="tag">Day 2 · 2 February</span><h3>Build the brand and get funded</h3><p>Brand, sell, pitch, get funded.</p><p class="st">Pitch · The Founders' Affair</p></div>
     </div>
     <p class="note rv">The simulations are connected. A decision in one stage can change the next.</p>
   </div>
@@ -409,7 +423,7 @@ footer .fine{color:#6f6a63;font-size:13px;margin-top:30px}
 <section id="sim">
   <div class="wrap">
     <h2 class="rv">Buy it. Run it.<br><span class="hl">Watch the market react.</span></h2>
-    <p class="lead rv">A taste of the Boardroom ↔ Stock Market loop. Every decision moves your stock. Make the call and see what happens.</p>
+    <p class="lead rv">A taste of the stock market stage and its Boardroom ↔ Stock Market loop. Every decision moves your stock. Make the call and see what happens.</p>
     <div class="simbox rv">
       <div class="screen" id="screen">
         <div class="top"><div><small style="color:var(--mute)">YOUR CO. · live</small><div class="px" id="px">$100.00</div></div><div class="chg pos" id="chg">+0.00%</div></div>
@@ -443,10 +457,10 @@ footer .fine{color:#6f6a63;font-size:13px;margin-top:30px}
 
 <section id="steps">
   <div class="wrap">
-    <h2 class="rv">Eight steps. <span class="hl">One winner.</span></h2>
+    <h2 class="rv">Five stages. <span class="hl">One winner.</span></h2>
     <div class="steps" id="stepsg"></div>
-    <p class="lead rv" style="margin-top:60px">Each simulation has its own winner, except the auction.</p>
-    <p class="final rv"><span class="hl">The overall winner is decided across all eight steps.</span></p>
+    <p class="lead rv" style="margin-top:60px">Each stage has its own winner, except the auction.</p>
+    <p class="final rv"><span class="hl">The overall winner is decided across all five stages.</span></p>
   </div>
 </section>
 
@@ -580,6 +594,7 @@ footer .fine{color:#6f6a63;font-size:13px;margin-top:30px}
 
 <footer>
   <div class="wrap">
+    <img class="falogo" src="assets/fa-logo.png" alt="Founders' Affair logo" loading="lazy">
     <p class="pres">PRESENTED BY</p>
     <div class="lgs"><img src="assets/saii.jpg" alt="SAII"><img src="assets/eic.jpg" alt="EIC"><img class="ima" src="assets/ima.jpg" alt="IMA SAII Student Chapter"></div>
     <div class="huge">Founders' <i>Affair</i></div>
@@ -600,31 +615,29 @@ const circle = () => `<svg viewBox="0 0 110 110" aria-hidden="true"><path d="M60
 if (REG_URL) $$('a[href="#register"], #regBtn').forEach(a => { a.href = REG_URL; a.target = '_blank'; a.rel = 'noopener'; });
 
 /* data */
-const stats = [["8","Eight stages","From the auction to the investor cheques."],["5","Teams of five","Five C-suite roles, one company per team."],["2","Two days","1 & 2 February 2027 at SAII, Pune."]];
+const stats = [["5","Five stages","From the auction to the investor cheques."],["5","Teams of five","Five C-suite roles, one company per team."],["2","Two days","1 & 2 February 2027 at SAII, Pune."]];
 const roles = [["CEO","Final decision-maker","Strategy, leadership, final calls"],["CFO","Financial brain","Finance, valuation, stock market"],["CMO","Voice of the company","Marketing, branding, customers"],["COO","Execution engine","Operations and supply chain"],["CTO","Future-growth lead","Technology, innovation, scale"]];
 const cards = [
-  ["Day 1 · Stage 1","The auction: bid for your product.","Every product is up for grabs: all products go on the floor together. Every team competes, bidding against all other teams for the product they want. Then make the product you chose a brand people believe in.",["Your product","Your brand","Your bid"]],
-  ["Day 1 · Acquisition Floor","Bid with limited information.","Bid simulated capital with limited information. Walk away with a business, remaining cash and a starting edge.",["$100,000 to start","Limited info"]],
-  ["Day 1 · Boardroom Crisis","Every decision moves your stock.","Rivals, supplier hikes, regulation, outages. The boardroom decides, and the market reacts in real time.",["Rivals","Supplier hikes","Regulation","Outages"]],
-  ["Day 1 · Stock Market","Runs all day.","The CFO and one market member buy, sell and manage cash while the rest sit in the Boardroom.",["Decision","Market reaction","CFO responds"]],
-  ["Day 1 · Marketing round","Make them believe in you.","Each team builds its own brand kit, creates digital ads that put the product in front of the right audience, and plans how the brand reaches customers and wins them over.",["Colour palette","Logo","Tagline","Digital ads","Strategy"]],
-  ["Day 2 · The Brand War","Why should anyone care?","Pitch your company as pre-launched. Cover everything related to your company. Build the campaign: identity, tagline, social strategy, positioning and promotion. Then survive the curveballs and adapt your plan when they hit.",["Pre-launched","Campaign","Curveballs"]],
-  ["Day 2 · Investor marketplace","Run your stall. Face the investors.","Each team runs a company stall. Investors walk the floor and question your decisions, finances and strategy. Each investor holds limited simulated capital and writes a cheque to teams they believe in. All cheques are totalled. Highest total wins.",["Product","Business model","Campaign","Stock journey","Future plans"]]
+  ["Day 1 · Stage 1","The auction: bid for your product.","Every product is up for grabs: all products go on the floor together. Every team bids its $100,000 of simulated capital against all the others, with limited information. Walk away with a business, remaining cash and a starting edge.",["Your product","Your bid","$100,000 to start"]],
+  ["Day 1 · Stage 2","Stock market: watch it react.","Runs all day. Rivals, supplier hikes, regulation and outages hit the Boardroom, and every decision moves your stock. The CFO and one market member buy, sell and manage cash while the rest of the team decides.",["Boardroom crises","Trading","CFO responds"]],
+  ["Day 1 · Stage 3","Marketing: make them believe in you.","Each team builds its own brand kit, creates digital ads that put the product in front of the right audience, and plans how the brand reaches customers and wins them over.",["Colour palette","Logo","Tagline","Digital ads","Strategy"]],
+  ["Day 2 · Stage 4","Pitch: the Brand War.","Why should anyone care? Pitch your company as pre-launched and cover everything about it: identity, tagline, social strategy, positioning and promotion. Then survive the curveballs and adapt your plan when they hit.",["Pre-launched","Campaign","Curveballs"]],
+  ["Day 2 · Stage 5","The Founders' Affair: face the investors.","Each team runs its own company stall. Investors walk the floor and question your decisions, finances and strategy. Each holds limited simulated capital and writes cheques to the teams they believe in. Highest total wins.",["Product","Business model","Campaign","Stock journey","Future plans"]]
 ];
 const sched = [
   {t:"8:00 AM to 8:30 PM",d:"1 FEBRUARY 2027",i:[["Registration","Teams check in"],["Opening ceremony","The fest begins"],["Product auction","Bid for your product"],["Stock market simulation","Trade and manage cash"],["Marketing simulation","Build your brand"],["Fun activities","Time to unwind"],["Stand-up comedy show","End the day laughing"]]},
   {t:"9:00 AM to 9:30 PM",d:"2 FEBRUARY 2027",i:[["Pitch round","The Brand War"],["The Founders' Affair","The carnival: the investor marketplace"],["Closing & award ceremony","Winners announced"],["DJ night","Celebrate the finish"]]}
 ];
-const steps = [["Acquire","Buy your foundation"],["Operate","Boardroom decisions"],["Move the market","Decisions hit your stock"],["Manage","CFO reacts to the market"],["Build the brand","Earn belief"],["Pitch","Take it to the marketplace"],["Get funded","Win the cheques"],["Win","Highest total cheque value"]];
+const steps = [["Auction","Bid for your product"],["Stock market","Trade, survive, manage cash"],["Marketing","Build the brand"],["Pitch","The Brand War"],["The Founders' Affair","Win the investors' cheques"]];
 const rounds = ["Marketing Round","Trading Round","Pitch Round","The Founders' Affair"];
 const food = [["Delegate kit","Collected at registration, Day 1","INCLUDED","y"],["Refreshments, lunch & snacks","Both days","INCLUDED","y"],["Dinner, Day 2","We serve it, you buy the coupon","COUPON","c"],["Breakfast","Both days","NOT PROVIDED","no"],["Dinner, Day 1","Make your own plans","NOT PROVIDED","no"]];
-const tick = ["<b>FOUNDERS' AFFAIR</b> <span class='up'>▲ 1 & 2 FEB 2027</span>","<b>STARTING CAPITAL</b> $100,000","<b>PRIZE POOL</b> <span class='up'>▲ ₹1,00,000+</span>","<b>TEAMS</b> 5 C-SUITE ROLES","<b>STAGES</b> 8","<b>VENUE</b> SAII, PUNE","<b>EARLY BIRD</b> ₹7,500 TILL 31 DEC","<b>ALL-INDIA</b> <span class='up'>▲ OPEN</span>","<b>DAY 2</b> DJ NIGHT"];
+const tick = ["<b>FOUNDERS' AFFAIR</b> <span class='up'>▲ 1 & 2 FEB 2027</span>","<b>STARTING CAPITAL</b> $100,000","<b>PRIZE POOL</b> <span class='up'>▲ ₹1,00,000+</span>","<b>TEAMS</b> 5 C-SUITE ROLES","<b>STAGES</b> 5","<b>VENUE</b> SAII, PUNE","<b>EARLY BIRD</b> ₹7,500 TILL 31 DEC","<b>ALL-INDIA</b> <span class='up'>▲ OPEN</span>","<b>DAY 2</b> DJ NIGHT"];
 
 /* render */
 $('#stats').innerHTML = stats.map(s => `<div class="rv"><div class="circ">${circle()}<b>${s[0]}</b></div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 $('#rolesg').innerHTML = roles.map(r => `<div class="role rv tilt"><div class="circ">${circle()}<span style="font-size:26px">${r[0]}</span></div><h3>${r[1]}</h3><p>${r[2]}</p></div>`).join('');
 $('#rail').innerHTML = cards.map((c,i) => `<article class="card"><span class="tag">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p><ul>${c[3].map(x=>`<li>${x}</li>`).join('')}</ul><span class="k" aria-hidden="true">${String(i+1).padStart(2,'0')}</span></article>`).join('');
-$('#stepsg').innerHTML = steps.map((s,i) => `<div class="rv" style="transition-delay:${(i%4)*.08}s"><div class="circ">${circle()}<span>${String(i+1).padStart(2,'0')}</span></div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+$('#stepsg').innerHTML = steps.map((s,i) => `<div class="rv" style="transition-delay:${i*.08}s"><div class="circ">${circle()}<span>${String(i+1).padStart(2,'0')}</span></div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 $('#rounds').innerHTML = rounds.map(r => `<tr><td>${r}</td><td>₹3,000</td><td>₹1,500</td></tr>`).join('');
 $('#food').innerHTML = food.map(f => `<li><div>${f[0]}<small>${f[1]}</small></div><span class="${f[3]}">${f[2]}</span></li>`).join('');
 const tk = tick.map(t => `<span>${t}</span>`).join('');
@@ -701,10 +714,31 @@ addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize',
 
 /* cursor + magnetic + tilt */
 if (matchMedia('(pointer:fine)').matches && !RM){
-  const cur = $('#cur'), ring = $('#ring'); let mx = innerWidth/2, my = innerHeight/2, rx = mx, ry = my;
-  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx+'px'; cur.style.top = my+'px'; });
-  const loopC = () => { rx += (mx-rx)*.18; ry += (my-ry)*.18; ring.style.left = rx+'px'; ring.style.top = ry+'px'; requestAnimationFrame(loopC); }; loopC();
-  $$('a,button,.role,.card').forEach(el => { el.addEventListener('mouseenter', () => ring.classList.add('big')); el.addEventListener('mouseleave', () => ring.classList.remove('big')); });
+  // trading-terminal crosshair: price on the right edge, event clock on the bottom edge
+  const xh = $('#xh'), lv = $('.lv'), lh = $('.lh'), ret = $('.ret'), py = $('.py'), px2 = $('.px2');
+  document.documentElement.classList.add('xh');
+  let mx = -100, my = -100, hot = false, raf = 0;
+  const paint = () => {
+    raf = 0;
+    lv.style.transform = `translateX(${mx}px)`; lh.style.transform = `translateY(${my}px)`;
+    ret.style.left = mx + 'px'; ret.style.top = my + 'px';
+    py.style.top = my + 'px'; px2.style.left = Math.min(innerWidth-50, Math.max(50, mx)) + 'px';
+    const price = 100000 * (1 + (0.5 - my / innerHeight) * 0.5) * (1 + scrollY / document.body.scrollHeight * 0.3);
+    py.textContent = hot ? 'BUY ▲' : '$' + Math.round(price).toLocaleString('en-US');
+    const mins = 8*60 + Math.round(mx / innerWidth * 750), h = Math.floor(mins/60), m = mins % 60;
+    px2.textContent = `DAY ${scrollY > document.body.scrollHeight/2 ? 2 : 1} · ${((h+11)%12)+1}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`;
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; xh.classList.add('on'); req(); });
+  addEventListener('scroll', req, {passive:true});
+  document.addEventListener('mouseleave', () => xh.classList.remove('on'));
+  document.addEventListener('mouseover', e => { const h2 = !!e.target.closest('a,button,.role,.card,.tilt'); if (h2 !== hot){ hot = h2; xh.classList.toggle('hot', hot); req(); } });
+  addEventListener('mousedown', e => {
+    const d = document.createElement('span'); d.className = 'pop';
+    d.textContent = ['+$', '▲', '+2.4%', 'BID!', 'SOLD'][Math.floor(Math.random()*5)];
+    d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px'; document.body.appendChild(d);
+    setTimeout(() => d.remove(), 900);
+  });
   $$('.mag').forEach(b => {
     b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', (e.clientX-r.left-r.width/2)*.3+'px'); b.style.setProperty('--y', (e.clientY-r.top-r.height/2)*.4+'px'); });
     b.addEventListener('mouseleave', () => { b.style.setProperty('--x','0px'); b.style.setProperty('--y','0px'); });
@@ -721,9 +755,9 @@ let W, H, pts = [], parts = [];
 function sizeHero(){
   const dpr = Math.min(2, devicePixelRatio||1);
   W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
-  pts = []; let v = H*.75;
-  for (let x = 0; x <= W + 40; x += 14){ v += (Math.random()-.56)*22; v = Math.min(H*.9, Math.max(H*.2, v)); pts.push([x, v]); }
-  parts = Array.from({length: Math.round(W/22)}, () => [Math.random()*W, Math.random()*H, Math.random()*1.6+.3, Math.random()*.4+.1]);
+  pts = []; let v = H*.82;
+  for (let x = 0; x <= W + 40; x += 14){ v += (Math.random()-.53)*9 + (H*.7 - v)*.03; v = Math.min(H*.88, Math.max(H*.5, v)); pts.push([x, v]); }
+  parts = Array.from({length: Math.round(W/60)}, () => [Math.random()*W, Math.random()*H, Math.random()*1.6+.3, Math.random()*.4+.1]);
 }
 const heroRO = new ResizeObserver(sizeHero); heroRO.observe(cv);
 let off = 0, last = 0;
@@ -732,18 +766,10 @@ function drawHero(t){
   cx.clearRect(0,0,W,H);
   // grid
   cx.strokeStyle = 'rgba(255,255,255,.045)'; cx.lineWidth = 1;
-  for (let x = (-off % 80); x < W; x += 80){ cx.beginPath(); cx.moveTo(x,0); cx.lineTo(x,H); cx.stroke(); }
+  for (let x = 0; x < W; x += 80){ cx.beginPath(); cx.moveTo(x,0); cx.lineTo(x,H); cx.stroke(); }
   for (let y = 0; y < H; y += 80){ cx.beginPath(); cx.moveTo(0,y); cx.lineTo(W,y); cx.stroke(); }
   // particles
   parts.forEach(p => { p[1] -= p[3]; if (p[1] < 0) p[1] = H; cx.fillStyle = 'rgba(224,160,116,.35)'; cx.beginPath(); cx.arc(p[0],p[1],p[2],0,7); cx.fill(); });
-  // line
-  if (!RM && t - last > 60){ last = t; off += 14; pts.shift(); const lv = pts[pts.length-1][1]; let v = lv + (Math.random()-.56)*24; v = Math.min(H*.9, Math.max(H*.2, v)); pts.push([0, v]); }
-  const sx = i => i*14 - (RM ? 0 : ((t-last)/60)*14);
-  const g = cx.createLinearGradient(0,0,0,H); g.addColorStop(0,'rgba(194,122,78,.28)'); g.addColorStop(1,'rgba(13,74,53,0)');
-  cx.beginPath(); pts.forEach((p,i) => i ? cx.lineTo(sx(i), p[1]) : cx.moveTo(sx(i), p[1])); cx.lineTo(sx(pts.length-1), H); cx.lineTo(sx(0), H); cx.closePath(); cx.fillStyle = g; cx.fill();
-  cx.beginPath(); pts.forEach((p,i) => i ? cx.lineTo(sx(i), p[1]) : cx.moveTo(sx(i), p[1]));
-  cx.strokeStyle = '#c27a4e'; cx.lineWidth = 2.5; cx.shadowColor = '#c27a4e'; cx.shadowBlur = 18; cx.stroke(); cx.shadowBlur = 0;
-  const lp = pts[pts.length-3]; if (lp){ cx.fillStyle = '#e0a074'; cx.beginPath(); cx.arc(sx(pts.length-3), lp[1], 5 + Math.sin(t/200)*2, 0, 7); cx.fill(); }
   requestAnimationFrame(drawHero);
 }
 requestAnimationFrame(drawHero);
